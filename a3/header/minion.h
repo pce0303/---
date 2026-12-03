@@ -3,15 +3,12 @@
 #include <string>
 #include "combat_unit.h"
 
-class minion : public combat_unit {
+class Minion : public CombatUnit {
     int bounty_;
 
     public:
-    minion(const std::string& name, int hp, int bounty, int pos, team_state& ts, int damage = 0);
-
-    void take_damage(int amount) override { reduce_hp(amount); }
+    Minion( int hp, const std::string& name, Team team, const Position& pos, int damage, int bounty);
     void print_status() const override;
-
-    reward kill_reward() const override { return {bounty_, 0}; }
+    void on_defeated(CombatUnit& killer) override;
     int bounty() const { return bounty_; }
 };

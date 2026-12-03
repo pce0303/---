@@ -3,15 +3,16 @@
 #include <string>
 #include "structure.h"
 
-class turret : public structure {
-    int damage_, range_;
+class Turret : public Structure {
+    int range_, damage_;
 
     public:
-    turret(const std::string& name, int hp, int damage, int range, int pos, team t);
+    Turret(int hp, const std::string& name, Team team, const Position& pos, int range, int damage);
 
-    bool in_range(const targetable& target) const;
-    void respond(targetable& target);
-
-    void take_damage(int amount) override { reduce_hp(amount); }
+    bool in_range(const CombatUnit& target) const;
+    void respond(CombatUnit& target);
+    void on_destroyed(CombatUnit& killer) override;
     void print_status() const override;
+
+    int range() const { return range_; }
 };

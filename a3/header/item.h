@@ -2,13 +2,13 @@
 
 #include <string>
 
-class item {
+class Item {
     std::string name_;
     int price_, bonus_;
 
     public:
-    item();
-    item(const std::string& name, int price, int bonus);
+    Item();
+    Item(const std::string& name, int price, int bonus);
     
     const std::string& name() const { return name_; }
     int price() const { return price_; }

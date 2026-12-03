@@ -1,21 +1,27 @@
 #pragma once
 
-#include "team_state.h"
 #include "champion.h"
+#include "jungle_monster.h"
 #include "minion.h"
 #include "turret.h"
+#include "inhibitor.h"
+#include "nexus.h"
 #include "item.h"
 
-class game {
-    // team_state는 소속 유닛보다 먼저 선언해야 먼저 만들어지고 나중에 소멸한다.
-    team_state blue_team_, red_team_;
-    champion blue_, red_;
-    minion minion_;
-    turret turret_;
-    item sword_;
+class Game {
+    Champion blue_champion_;
+    Champion red_champion_;
+    Minion red_minion_;
+    JungleMonster dragon_;
+    Turret red_turret_;
+    Inhibitor red_inhibitor_;
+    Nexus red_nexus_;
+    Item sword_;
 
     public:
-    game();
+    Game();
+    Game(const Game&) = delete;
+    Game& operator=(const Game&) = delete;
 
     void run_demo();
     void print_all_status() const;

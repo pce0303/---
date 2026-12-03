@@ -1,19 +1,27 @@
 #include "turret.h"
-#include "combat.h"
 #include <iostream>
+#include "combat_unit.h"
 
-turret::turret(const std::string& name, int hp, int damage, int range, int pos, team t)
-    : structure(name, hp, t, pos), damage_(damage < 0 ? 0 : damage), range_(range < 0 ? 0 : range) {}
+Turret::Turret(int hp, const std::string& name, Team team, const Position& pos, int range, int damage)
+: Structure(hp, name, team, pos), range_(range), damage_(damage) {}
 
-bool turret::in_range(const targetable& target) const {
-    return pos().distance_to(target.pos()) <= range_;
+bool Turret::in_range(const CombatUnit& target) const {
+    return pos_.distance_to(target.pos()) <= range_;
 }
 
-void turret::respond(targetable& target) {
-    if (!is_alive() || !target.is_alive() || target.get_team() == get_team() || !in_range(target)) return;
-    strike(*this, damage_, target);
+void Turret::respond(CombatUnit& target) {
+    if(is_alive() && target.is_alive() && in_range(target)) {
+        int prev = target.hp();
+        int real_damage = damage_ < target.hp() ? damage_ : target.hp();
+        target.take_damage(real_damage);
+        std::cout << "[turn] " << name() << " attacks " << target.name() << ": hp " << prev << " -> " << target.hp() << std::endl;
+    }
 }
 
-void turret::print_status() const {
-    std::cout << "[status] " << name() << ": hp=" << hp() << " pos=" << pos().get() << " range=" << range_ << std::endl;
+void Turret::on_destroyed(CombatUnit&) {
+    std::cout << ": lane defense removed." << std::endl;
+}
+
+void Turret::print_status() const {
+    std::cout << "[status] " << name() << ": hp=" << hp() << " pos=" << pos_.get() << " range=" << range_ << std::endl;
 }

@@ -1,6 +1,6 @@
 #include "game.h"
 
 int main() {
-    game g;
+    Game g;
     g.run_demo();
 }
